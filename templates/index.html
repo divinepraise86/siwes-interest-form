@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIWES Tech Training Interest Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Transform Your Tech Career at Zitopy</h1>
+            <p class="subtitle">SIWES Tech Training Interest Form</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        {% if success %}
+        <div class="success-card">
+            <h2>Submission Successful! 🎉</h2>
+            <p>Thank you for your interest. Our team will contact you soon with more information about the SIWES
+                program, including pricing and registration details.</p>
+            <button onclick="window.location.href='/'" class="btn-primary">Submit Another Response</button>
+        </div>
+        {% else %}
+
+        <div class="info-card">
+            <p>At Zitopy we are organizing a hands-on tech training program for SIWES students in <strong>Abuja</strong>
+                where
+                participants will gain practical skills in areas such as AI, Crypto, Basic Computer Skills, and Web
+                development.</p>
+            <p><em>This form is only to indicate your interest in the program. Students who submit this form will be
+                    contacted later with full details.</em></p>
+            <div class="referral-box">
+                <strong>🎁 Referral Discount:</strong> Students will receive a <strong>5% discount</strong> on the
+                training fee for every person they recommend who successfully registers.
+            </div>
+        </div>
+
+        <div class="form-card">
+            <form action="/" method="POST" id="siwesForm">
+
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="johndoe@email.com">
+                    </div>
+                    <div class="form-group half-width">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="08012345678">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="university">University / Institution *</label>
+                    <input type="text" id="university" name="university" required
+                        placeholder="e.g. University of Abuja">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="department">Department / Course of Study *</label>
+                        <input type="text" id="department" name="department" required placeholder="Computer Science">
+                    </div>
+                    <div class="form-group half-width">
+                        <label for="level">Current Level *</label>
+                        <select id="level" name="level" required>
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="200 Level">200 Level</option>
+                            <option value="300 Level">300 Level</option>
+                            <option value="400 Level">400 Level</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="siwes_start_period">Expected SIWES Start Period *</label>
+                    <input type="text" id="siwes_start_period" name="siwes_start_period" required
+                        placeholder="e.g. June 2026">
+                </div>
+
+                <div class="form-group radio-group">
+                    <label>SIWES Duration *</label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="siwes_duration" value="3 Months" required> 3 Months</label>
+                        <label><input type="radio" name="siwes_duration" value="6 Months" required> 6 Months</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="preferred_training">Preferred Tech Training *</label>
+                    <select id="preferred_training" name="preferred_training" required>
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="AI">AI</option>
+                        <option value="Crypto / Blockchain">Crypto / Blockchain</option>
+                        <option value="Basic Computer Skills">Basic Computer Skills</option>
+                        <option value="Data Analysis">Data Analysis</option>
+                        <option value="Web Development">Web Development</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width radio-group">
+                        <label>Do you have a personal laptop? *</label>
+                        <div class="radio-options">
+                            <label><input type="radio" name="laptop_availability" value="Yes" required> Yes</label>
+                            <label><input type="radio" name="laptop_availability" value="No" required> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group half-width radio-group">
+                        <label>Can you attend physical training in Abuja? *</label>
+                        <div class="radio-options">
+                            <label><input type="radio" name="can_attend_abuja" value="Yes" required> Yes</label>
+                            <label><input type="radio" name="can_attend_abuja" value="No" required> No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="expectations">What do you hope to gain from this SIWES program? (Optional)</label>
+                    <textarea id="expectations" name="expectations" rows="4"
+                        placeholder="Briefly describe your goals..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="referral_name">Referral Name (Optional)</label>
+                    <input type="text" id="referral_name" name="referral_name"
+                        placeholder="If someone referred you, enter their full name here">
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Interest</button>
+            </form>
+        </div>
+        {% endif %}
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

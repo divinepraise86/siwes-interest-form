@@ -1,0 +1,211 @@
+/* --- Variables & Brand Colors --- */
+:root {
+  --primary-blue: #0047a5;
+  --primary-blue-hover: #003680;
+  --accent-yellow: #ecb730;
+  --accent-yellow-hover: #d4a328;
+  --white: #ffffff;
+  --bg-color: #f8fafc;
+  --text-main: #333333;
+  --text-muted: #666666;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 25px rgba(0, 71, 165, 0.08);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* --- Hero Section --- */
+.hero {
+  background: linear-gradient(135deg, var(--white) 0%, #ebf4ff 100%);
+  padding: 60px 20px 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-content h1 {
+  color: var(--primary-blue);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-content .subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* --- Layout --- */
+.container {
+  max-width: 800px;
+  margin: -30px auto 50px; /* Pulls it up slightly over the hero */
+  padding: 0 20px;
+}
+
+/* --- Cards --- */
+.info-card,
+.form-card,
+.success-card {
+  background: var(--white);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+}
+
+.info-card p {
+  margin-bottom: 15px;
+  color: var(--text-main);
+}
+
+.referral-box {
+  background-color: #fff9e6;
+  border-left: 4px solid var(--accent-yellow);
+  padding: 15px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+/* --- Form Elements --- */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.half-width {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--primary-blue);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(0, 71, 165, 0.1);
+  background-color: var(--white);
+}
+
+/* Radio Buttons Styling */
+.radio-group label {
+  color: var(--text-main);
+}
+.radio-options {
+  display: flex;
+  gap: 20px;
+}
+.radio-options label {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+input[type="radio"] {
+  accent-color: var(--primary-blue);
+  transform: scale(1.2);
+}
+
+/* --- Buttons --- */
+.btn-submit {
+  display: block;
+  width: 100%;
+  background-color: var(--accent-yellow);
+  color: var(--text-main); /* Dark text for contrast against yellow */
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 15px;
+  border: none;
+  border-radius: 30px; /* Pill shape from Zitopy video */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-submit:hover {
+  background-color: var(--accent-yellow-hover);
+  transform: translateY(-2px);
+}
+
+/* Success Card */
+.success-card {
+  text-align: center;
+  padding: 50px 30px;
+}
+
+.success-card h2 {
+  color: var(--primary-blue);
+  margin-bottom: 15px;
+}
+
+.success-card p {
+  margin-bottom: 25px;
+}
+
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: var(--white);
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+  .container {
+    margin-top: -10px;
+  }
+}
